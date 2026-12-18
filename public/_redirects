@@ -1,0 +1,2 @@
+/* Render Static Site SPA fallback so /admin refreshes route to index.html */
+/*    /index.html   200

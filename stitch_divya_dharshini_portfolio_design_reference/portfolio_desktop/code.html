@@ -1,0 +1,802 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divya Dharshini V — Data Science &amp; Analytics Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#0B1220',
+        'surface-navy': '#111A2E',
+        'electric-teal': '#2DD4BF',
+        'soft-violet': '#8B5CF6',
+        'warm-amber': '#F5B544',
+        'off-white': '#E6EAF2',
+        'muted-slate': '#94A3B8',
+        'light-primary': '#006B5F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2DD4BF',
+        'light-on-primary-container': '#003731',
+        'light-secondary': '#6B38D4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9DDFF',
+        'light-on-secondary-container': '#23005C',
+        'light-tertiary': '#7F5700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#151B2A',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E9EDFF',
+        'light-on-surface': '#151B2A',
+        'light-on-surface-variant': '#404757',
+        'light-outline': '#6B7A76',
+        'light-outline-variant': '#DCE2F6',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005047',
+        'dark-on-primary-container': '#B5FFF1',
+        'dark-secondary': '#8B5CF6',
+        'dark-on-secondary': '#0F0F0F',
+        'dark-secondary-container': '#3C0091',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#F5B544',
+        'dark-on-tertiary': '#281900',
+        'dark-tertiary-container': '#432C00',
+        'dark-on-tertiary-container': '#FFDEAD',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#E6EAF2',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#0E1628',
+        'dark-surface-container': '#111A2E',
+        'dark-surface-container-high': '#19243D',
+        'dark-on-surface': '#E6EAF2',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'card-hover': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    html:not(.dark) .bg-dot-grid {
+      background-image: radial-gradient(rgba(21, 27, 42, 0.08) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-electric-teal selection:text-midnight-navy">
+  <div class="min-h-[1024px] relative overflow-x-hidden bg-dot-grid" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ambient Top Gradient Glow -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 h-96 opacity-25 dark:opacity-30" aria-hidden="true">
+      <div class="mx-auto max-w-5xl h-full bg-gradient-to-br from-electric-teal/25 via-soft-violet/15 to-transparent blur-3xl rounded-full"></div>
+    </div>
+
+    <!-- Sticky Translucent Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-light-surface/85 dark:bg-dark-surface/85 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-xl h-20 flex items-center justify-between gap-lg">
+        <!-- Brand Monogram + Name -->
+        <a href="#top" class="flex items-center gap-md shrink-0">
+          <div class="w-10 h-10 rounded-md bg-electric-teal flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-midnight-navy">DD</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Divya Dharshini V</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-lg">
+          <a href="#about" data-nav-link class="font-body text-body-sm text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-xs">About</a>
+          <a href="#skills" data-nav-link class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface pb-xs transition-colors duration-state-change">Skills</a>
+          <a href="#projects" data-nav-link class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface pb-xs transition-colors duration-state-change">Projects</a>
+          <a href="#education" data-nav-link class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface pb-xs transition-colors duration-state-change">Education</a>
+          <a href="#certifications" data-nav-link class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface pb-xs transition-colors duration-state-change">Certifications</a>
+          <a href="#achievements" data-nav-link class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface pb-xs transition-colors duration-state-change">Achievements</a>
+          <a href="#contact" data-nav-link class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface pb-xs transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle + Download Resume -->
+        <div class="flex items-center gap-md shrink-0">
+          <!-- COMPONENT: button-icon -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-electric-teal">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Download Resume</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="max-w-7xl mx-auto px-xl">
+
+      <!-- HERO SECTION -->
+      <section class="py-3xl grid grid-cols-12 gap-2xl items-center">
+        <!-- Left Column (7/12 = ~58%) -->
+        <div class="col-span-7 flex flex-col items-start gap-lg">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-electric-teal animate-pulse" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Open to entry-level opportunities</span>
+          </span>
+
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Hello, I&#39;m</span>
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Divya Dharshini V</h1>
+            <p id="rotating-role" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Data Science • Data Analytics • AI/ML • Python
+            </p>
+          </div>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            M.Sc. Data Science postgraduate skilled in Python, SQL, Machine Learning, and Big Data technologies. I turn raw data into predictive models, customer insights, and clear business dashboards.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-md">
+            <!-- COMPONENT: button-primary -->
+            <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+              <span data-design-text-token="label-lg">View Projects</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-electric-teal">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Download Resume</span>
+            </a>
+          </div>
+
+          <!-- Social Icon Row -->
+          <div class="flex items-center gap-md pt-xs">
+            <a href="https://linkedin.com" aria-label="LinkedIn profile" class="inline-flex items-center gap-xs px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-electric-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">LinkedIn</span>
+            </a>
+            <a href="https://github.com" aria-label="GitHub repositories" class="inline-flex items-center gap-xs px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-electric-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">GitHub</span>
+            </a>
+            <a href="mailto:divyadharshini.v@example.com" aria-label="Send email" class="inline-flex items-center gap-xs px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-electric-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Email</span>
+            </a>
+          </div>
+
+          <!-- Slim Highlight Stats Row -->
+          <div class="w-full pt-md border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-3 gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-tertiary dark:text-dark-tertiary tabular-nums">8.39 CGPA</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">M.Sc. Data Science</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-tertiary dark:text-dark-tertiary tabular-nums">100,000+</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Records Analyzed</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-tertiary dark:text-dark-tertiary tabular-nums">7th Rank</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">of 1,000+ Students</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (5/12): Portrait + Floating Data Cards -->
+        <div class="col-span-5 relative flex items-center justify-center py-lg">
+          <!-- Faint Neural-Network Node Lines SVG -->
+          <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20 dark:opacity-25" viewBox="0 0 420 480" fill="none" aria-hidden="true">
+            <line x1="40" y1="80" x2="180" y2="140" stroke="#2DD4BF" stroke-width="1"></line>
+            <line x1="180" y1="140" x2="360" y2="90" stroke="#8B5CF6" stroke-width="1"></line>
+            <line x1="60" y1="360" x2="210" y2="300" stroke="#2DD4BF" stroke-width="1"></line>
+            <line x1="210" y1="300" x2="380" y2="390" stroke="#8B5CF6" stroke-width="1"></line>
+            <circle cx="40" cy="80" r="4" fill="#2DD4BF"></circle>
+            <circle cx="360" cy="90" r="4" fill="#8B5CF6"></circle>
+            <circle cx="60" cy="360" r="4" fill="#2DD4BF"></circle>
+            <circle cx="380" cy="390" r="4" fill="#8B5CF6"></circle>
+          </svg>
+
+          <!-- Teal-Violet Gradient Ring Portrait Frame -->
+          <div class="relative w-80 rounded-xl p-1 bg-gradient-to-br from-electric-teal via-soft-violet to-electric-teal/40">
+            <div class="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+              <img src="images/image_1.png" alt="Divya Dharshini V — M.Sc. Data Science Postgraduate" class="w-full h-96 object-cover object-top">
+            </div>
+
+            <!-- Floating Glass Data Card 1: Mini Line Chart -->
+            <div class="absolute -left-10 top-10 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MODEL FIT</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">+18.4%</span>
+              </div>
+              <svg width="120" height="36" viewBox="0 0 120 36" fill="none" aria-hidden="true">
+                <polyline points="2,30 24,24 48,26 72,14 96,16 118,4" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="118" cy="4" r="3" fill="#F5B544"></circle>
+              </svg>
+            </div>
+
+            <!-- Floating Glass Data Card 2: R² 0.86 -->
+            <div class="absolute -right-8 top-28 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-md py-xs flex items-center gap-xs">
+              <span class="w-2 h-2 rounded-full bg-warm-amber" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary dark:text-dark-tertiary tabular-nums">R² 0.86</span>
+            </div>
+
+            <!-- Floating Glass Data Card 3: 90%+ accuracy -->
+            <div class="absolute -right-6 bottom-8 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-md py-sm flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums">90%+ accuracy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 01 — ABOUT ME -->
+      <section id="about" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-sm mb-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">01 — ABOUT</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">About Me</h2>
+          <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2xl items-start">
+          <!-- Narrative Left (7 cols) -->
+          <div class="col-span-7 flex flex-col gap-lg">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              I am an M.Sc. Data Science postgraduate with strong foundations in Python, SQL, Machine Learning, Statistics, and Data Analysis, along with hands-on exposure to Big Data technologies such as Hadoop and Spark.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              My work covers data cleaning, exploratory analysis, visualization, predictive modeling, and customer analytics. Through academic and internship projects in machine learning, computer vision, and big data analytics, I have learned to turn data into clear, decision-ready insights. I am seeking entry-level opportunities across Data Science, Data Analytics, AI/ML, Python Development, and Business Analytics.
+            </p>
+          </div>
+
+          <!-- At a Glance Card Right (5 cols) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-5 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-md">
+            <header class="pb-sm border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">At a Glance</h3>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">analytics</span>
+            </header>
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">school</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Currently</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">M.Sc. Data Science, VIT Chennai (2025–2027)</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">target</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Focus</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Predictive Modeling, Customer Analytics &amp; Big Data</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">terminal</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Core Stack</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Python, SQL, Scikit-learn, PySpark, Power BI</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">location_on</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Location</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Chennai, India • Open to Relocation</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02 — SKILLS -->
+      <section id="skills" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-sm mb-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">02 — SKILLS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Technical Stack</h2>
+          <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-lg items-stretch">
+          <!-- Skill Group 1 -->
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">code_blocks</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Programming &amp; Querying</h3>
+            </div>
+            <div class="flex flex-wrap gap-sm">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Python</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">SQL (PostgreSQL / MySQL)</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">R</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Git &amp; GitHub</span>
+            </div>
+          </article>
+
+          <!-- Skill Group 2 -->
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">neurology</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Machine Learning &amp; AI</h3>
+            </div>
+            <div class="flex flex-wrap gap-sm">
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Scikit-learn</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">XGBoost</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">TensorFlow</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">OpenCV</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">NLP</span>
+            </div>
+          </article>
+
+          <!-- Skill Group 3 -->
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">hub</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Big Data &amp; Pipelines</h3>
+            </div>
+            <div class="flex flex-wrap gap-sm">
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Apache Spark</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">PySpark</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Hadoop HDFS</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Pandas &amp; NumPy</span>
+            </div>
+          </article>
+
+          <!-- Skill Group 4 -->
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">bar_chart</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Analytics &amp; Visualization</h3>
+            </div>
+            <div class="flex flex-wrap gap-sm">
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Power BI</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Tableau</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Matplotlib &amp; Seaborn</span>
+              <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Statistical Modeling</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — PROJECTS -->
+      <section id="projects" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-end justify-between gap-lg mb-2xl">
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">03 — PROJECTS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Selected Projects</h2>
+            <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter projects by category">
+            <button data-filter="all" aria-pressed="true" type="button" class="px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">All</button>
+            <button data-filter="ml" aria-pressed="false" type="button" class="px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm hover:border-electric-teal">ML / AI</button>
+            <button data-filter="bigdata" aria-pressed="false" type="button" class="px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm hover:border-electric-teal">Big Data</button>
+            <button data-filter="analytics" aria-pressed="false" type="button" class="px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm hover:border-electric-teal">Analytics</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-lg items-stretch">
+          <!-- Project 1 -->
+          <article data-project-category="ml" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-electric-teal">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">Predictive Modeling</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Customer Churn &amp; Retention Predictor</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="px-md py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm tabular-nums shrink-0">R² 0.86</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Engineered an end-to-end gradient boosting pipeline across behavioral cohorts, surfacing top churn drivers with SHAP explainability for retention teams.
+              </p>
+              <div class="flex flex-wrap gap-xs">
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">XGBoost</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SHAP</span>
+              </div>
+            </div>
+            <footer class="pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary dark:text-dark-primary">Inspect Case Study</span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary transition-transform duration-card-hover group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-project-category="bigdata" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-electric-teal">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">Big Data ETL</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Distributed Clickstream Analytics Pipeline</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="px-md py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm tabular-nums shrink-0">100k+ rows</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Built a scalable PySpark and Hadoop ingestion workflow to clean, sessionize, and aggregate high-volume e-commerce event logs into query-ready tables.
+              </p>
+              <div class="flex flex-wrap gap-xs">
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PySpark</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hadoop</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SQL</span>
+              </div>
+            </div>
+            <footer class="pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary dark:text-dark-primary">Inspect Architecture</span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary transition-transform duration-card-hover group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-project-category="ml" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-electric-teal">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">Computer Vision</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Automated Surface Defect Classifier</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="px-md py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm tabular-nums shrink-0">92.4% Acc</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Trained a convolutional neural network with OpenCV preprocessing and data augmentation to flag manufacturing anomalies in real time.
+              </p>
+              <div class="flex flex-wrap gap-xs">
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TensorFlow</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OpenCV</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CNN</span>
+              </div>
+            </div>
+            <footer class="pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary dark:text-dark-primary">View Model Metrics</span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary transition-transform duration-card-hover group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-project-category="analytics" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-electric-teal">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">Business Intelligence</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Executive Revenue &amp; Cohort Dashboard</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="px-md py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm tabular-nums shrink-0">14 KPIs</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Designed an interactive Power BI suite tracking regional revenue, RFM customer segments, and margin trends backed by optimized SQL views.
+              </p>
+              <div class="flex flex-wrap gap-xs">
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Power BI</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SQL</span>
+                <span class="px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RFM</span>
+              </div>
+            </div>
+            <footer class="pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary dark:text-dark-primary">Explore Dashboard</span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary transition-transform duration-card-hover group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 04 — EXPERIENCE -->
+      <section id="experience" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-sm mb-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">04 — EXPERIENCE</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Internships &amp; Research</h2>
+          <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <div class="relative pl-xl border-l border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xl">
+          <article class="relative rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-sm">
+            <span class="absolute -left-10 top-8 w-3 h-3 rounded-full bg-electric-teal" aria-hidden="true"></span>
+            <div class="flex items-center justify-between gap-md">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Data Science Intern</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">2025</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Built Python and SQL data cleaning pipelines, performed exploratory cohort analysis on customer datasets, and delivered predictive churn scores for stakeholder review.
+            </p>
+          </article>
+
+          <article class="relative rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-sm">
+            <span class="absolute -left-10 top-8 w-3 h-3 rounded-full bg-soft-violet" aria-hidden="true"></span>
+            <div class="flex items-center justify-between gap-md">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Applied ML Research Contributor</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">2024 – 2025</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Benchmarked computer vision and tabular ensemble models, improving validation accuracy above 90% while documenting reproducible experiment workflows.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 05 — EDUCATION -->
+      <section id="education" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-sm mb-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">05 — EDUCATION</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Academic Foundation</h2>
+          <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-lg items-stretch">
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">2025 – 2027</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">M.Sc. Data Science</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Vellore Institute of Technology (VIT), Chennai</p>
+            </div>
+            <div class="pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Coursework: ML, Big Data, Statistics</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary dark:text-dark-tertiary tabular-nums">8.39 CGPA</span>
+            </div>
+          </article>
+
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">2022 – 2025</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">B.Sc. Computer Science</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Undergraduate Honours Program</p>
+            </div>
+            <div class="pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Algorithms, DBMS, Python &amp; Math</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary dark:text-dark-tertiary">Distinction</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 06 — CERTIFICATIONS -->
+      <section id="certifications" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-sm mb-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">06 — CERTIFICATIONS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Verified Credentials</h2>
+          <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-lg items-stretch">
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">workspace_premium</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">IBM Data Science Professional</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python, SQL, Machine Learning &amp; Applied Capstone</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Coursera • 2025</span>
+          </article>
+
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">workspace_premium</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Google Data Analytics</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Data Cleaning, R, Tableau &amp; Stakeholder Storytelling</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Google • 2024</span>
+          </article>
+
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">workspace_premium</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Big Data with Apache Spark</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Distributed DataFrames, Spark SQL &amp; Hadoop</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2025</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 07 — ACHIEVEMENTS -->
+      <section id="achievements" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-sm mb-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">07 — ACHIEVEMENTS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Milestones &amp; Recognition</h2>
+          <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-lg items-stretch">
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">7th</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">National Rank</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ranked 7th out of 1,000+ participants in competitive data science assessment.</p>
+          </article>
+
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">8.39</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">M.Sc. CGPA</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Consistent academic excellence in Data Science at VIT Chennai.</p>
+          </article>
+
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">100k+</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Records Processed</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cleaned and modeled at scale across Spark and SQL analytics pipelines.</p>
+          </article>
+
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex flex-col gap-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">90%+</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Model Accuracy</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Achieved on computer vision and supervised classification benchmarks.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 08 — CONTACT -->
+      <section id="contact" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-sm mb-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">08 — CONTACT</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Let&#39;s Connect</h2>
+          <div class="w-16 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2xl items-start">
+          <div class="col-span-5 flex flex-col gap-lg">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Actively seeking entry-level opportunities in Data Science, Data Analytics, AI/ML, Python Development, and Business Analytics.
+            </p>
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">divyadharshini.v@example.com</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Chennai, India</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="col-span-7 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="contact-name" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Name</label>
+              <input id="contact-name" type="text" placeholder="Recruiter or Hiring Lead" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-md py-sm focus:border-electric-teal focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="contact-email" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</label>
+              <input id="contact-email" type="email" placeholder="name@company.com" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-md py-sm focus:border-electric-teal focus:ring-0">
+            </div>
+            <div class="col-span-2 flex flex-col gap-xs">
+              <label for="contact-message" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Message</label>
+              <textarea id="contact-message" rows="4" placeholder="Share role details or interview availability..." class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-md py-sm focus:border-electric-teal focus:ring-0"></textarea>
+            </div>
+            <div class="col-span-2 flex justify-end">
+              <button type="button" class="inline-flex items-center gap-sm px-lg py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span data-design-text-token="label-lg">Send Message</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant py-xl mt-2xl">
+      <div class="max-w-7xl mx-auto px-xl flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-8 h-8 rounded-sm bg-gradient-to-br from-electric-teal to-soft-violet flex items-center justify-center">
+            <span class="font-headline text-label-sm text-midnight-navy">DD</span>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Divya Dharshini V • M.Sc. Data Science</span>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Built with precision &amp; clarity</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var filterButtons = document.querySelectorAll('[data-filter]');
+      var projectCards = document.querySelectorAll('[data-project-category]');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm'
+              : 'px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm hover:border-electric-teal';
+          });
+          projectCards.forEach(function (card) {
+            var cat = card.getAttribute('data-project-category');
+            if (filter === 'all' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

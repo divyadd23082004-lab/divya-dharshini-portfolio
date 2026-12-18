@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divya Dharshini V — Portfolio (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#0B1220',
+        'surface-navy': '#111A2E',
+        'electric-teal': '#2DD4BF',
+        'soft-violet': '#8B5CF6',
+        'warm-amber': '#F5B544',
+        'off-white': '#E6EAF2',
+        'muted-slate': '#94A3B8',
+        'light-primary': '#006B5F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2DD4BF',
+        'light-on-primary-container': '#003731',
+        'light-secondary': '#6B38D4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9DDFF',
+        'light-on-secondary-container': '#23005C',
+        'light-tertiary': '#7F5700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#151B2A',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E9EDFF',
+        'light-on-surface': '#151B2A',
+        'light-on-surface-variant': '#404757',
+        'light-outline': '#6B7A76',
+        'light-outline-variant': '#DCE2F6',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#005047',
+        'dark-on-primary-container': '#B5FFF1',
+        'dark-secondary': '#8B5CF6',
+        'dark-on-secondary': '#0F0F0F',
+        'dark-secondary-container': '#3C0091',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#F5B544',
+        'dark-on-tertiary': '#281900',
+        'dark-tertiary-container': '#432C00',
+        'dark-on-tertiary-container': '#FFDEAD',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#E6EAF2',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#0E1628',
+        'dark-surface-container': '#111A2E',
+        'dark-surface-container-high': '#19243D',
+        'dark-on-surface': '#E6EAF2',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'card-hover': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] relative overflow-x-hidden bg-dot-grid" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-light-surface/90 dark:bg-dark-surface/90 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="px-md h-16 flex items-center justify-between gap-sm">
+        <a href="#top" class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-md bg-electric-teal flex items-center justify-center">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-midnight-navy">DD</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Divya Dharshini V</span>
+        </a>
+
+        <div class="flex items-center gap-sm">
+          <button id="mobile-theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span id="mobile-theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+          </button>
+          <button id="menu-open" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Screen Mobile Menu Overlay (Hidden by default) -->
+    <div id="mobile-menu" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface flex flex-col justify-between p-lg">
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Navigation</span>
+        <button id="menu-close" type="button" aria-label="Close navigation menu" class="w-10 h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-md">
+        <a href="#about" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">01 — About</a>
+        <a href="#skills" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">02 — Skills</a>
+        <a href="#projects" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">03 — Projects</a>
+        <a href="#experience" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">04 — Experience</a>
+        <a href="#education" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">05 — Education</a>
+        <a href="#certifications" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">06 — Certifications</a>
+        <a href="#achievements" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">07 — Achievements</a>
+        <a href="#contact" class="mobile-nav-link font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">08 — Contact</a>
+      </nav>
+      <div class="flex flex-col gap-sm">
+        <a href="#contact" class="mobile-nav-link w-full py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-center font-body text-label-lg">Download Resume</a>
+        <a href="#contact" class="mobile-nav-link w-full py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-center font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Contact Me</a>
+      </div>
+    </div>
+
+    <main id="top" class="px-md flex flex-col gap-2xl pb-2xl">
+
+      <!-- MOBILE HERO (Stacked: Portrait first, then copy, buttons, stats) -->
+      <section class="pt-lg flex flex-col items-center text-center gap-lg">
+        <!-- Compact Centered Portrait -->
+        <div class="relative w-48 rounded-xl p-1 bg-gradient-to-br from-electric-teal via-soft-violet to-electric-teal/40">
+          <div class="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="images/image_1.png" alt="Divya Dharshini V — M.Sc. Data Science Postgraduate" class="w-full h-56 object-cover object-top">
+          </div>
+          <div class="absolute -right-4 top-4 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-sm py-xs">
+            <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">R² 0.86</span>
+          </div>
+          <div class="absolute -left-4 bottom-4 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-sm py-xs">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">90%+ Acc</span>
+          </div>
+        </div>
+
+        <!-- Availability Badge -->
+        <span class="inline-flex items-center gap-sm px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <span class="w-2 h-2 rounded-full bg-electric-teal animate-pulse" aria-hidden="true"></span>
+          <span>Open to entry-level opportunities</span>
+        </span>
+
+        <!-- Name & Subtitle -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-primary dark:text-dark-primary">Hello, I&#39;m</span>
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">Divya Dharshini V</h1>
+          <p class="font-headline text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Data Science • Data Analytics • AI/ML • Python</p>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          M.Sc. Data Science postgraduate skilled in Python, SQL, Machine Learning, and Big Data technologies. I turn raw data into predictive models, customer insights, and clear business dashboards.
+        </p>
+
+        <!-- Full-width Stacked Buttons -->
+        <div class="w-full flex flex-col gap-sm">
+          <a href="#projects" class="w-full py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg text-center">View Projects</a>
+          <a href="#contact" class="w-full py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-lg text-center">Download Resume</a>
+        </div>
+
+        <!-- Compact 3-up Stats -->
+        <div class="w-full grid grid-cols-3 gap-sm pt-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">8.39</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">M.Sc. CGPA</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">100k+</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Records</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">7th</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">of 1,000+</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 — ABOUT -->
+      <section id="about" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">01 — ABOUT</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">About Me</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          I am an M.Sc. Data Science postgraduate with strong foundations in Python, SQL, Machine Learning, Statistics, and Data Analysis, along with hands-on exposure to Big Data technologies such as Hadoop and Spark.
+        </p>
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md flex flex-col gap-sm">
+          <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">At a Glance</h3>
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">M.Sc. Data Science, VIT Chennai (2025–2027)</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python, SQL, Scikit-learn, PySpark, Power BI</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Chennai, India • Open to Relocation</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 02 — SKILLS -->
+      <section id="skills" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">02 — SKILLS</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Technical Stack</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">Python</span>
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">SQL</span>
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">Scikit-learn</span>
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">TensorFlow</span>
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">PySpark</span>
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">Hadoop</span>
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">Power BI</span>
+          <span class="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">Tableau</span>
+        </div>
+      </section>
+
+      <!-- 03 — PROJECTS -->
+      <section id="projects" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">03 — PROJECTS</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Selected Projects</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <div class="flex flex-col gap-md">
+          <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Customer Churn Predictor</h3>
+              <span class="px-sm py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm tabular-nums">R² 0.86</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">XGBoost retention model with SHAP explainability.</p>
+          </article>
+
+          <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Clickstream ETL Pipeline</h3>
+              <span class="px-sm py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm tabular-nums">100k+</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PySpark and Hadoop distributed log aggregation.</p>
+          </article>
+
+          <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Surface Defect Classifier</h3>
+              <span class="px-sm py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm tabular-nums">92.4%</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CNN + OpenCV real-time anomaly detection.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 — EXPERIENCE & 05 — EDUCATION -->
+      <section id="experience" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">04 — EXPERIENCE</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Internships</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">2025</span>
+          <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Data Science Intern</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python &amp; SQL pipelines, cohort analysis, and churn modeling.</p>
+        </article>
+      </section>
+
+      <section id="education" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">05 — EDUCATION</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Education</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">2025 – 2027</span>
+            <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">8.39 CGPA</span>
+          </div>
+          <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">M.Sc. Data Science</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">VIT Chennai</p>
+        </article>
+      </section>
+
+      <!-- 06 — CERTIFICATIONS & 07 — ACHIEVEMENTS -->
+      <section id="certifications" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">06 — CERTIFICATIONS</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Credentials</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md">
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">IBM Data Science Professional</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Coursera • 2025</span>
+          </div>
+          <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md">
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Google Data Analytics</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Google • 2024</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="achievements" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">07 — ACHIEVEMENTS</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Milestones</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md">
+            <span class="font-headline text-headline-md text-light-tertiary dark:text-dark-tertiary tabular-nums">7th</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rank of 1,000+ students</p>
+          </div>
+          <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md">
+            <span class="font-headline text-headline-md text-light-tertiary dark:text-dark-tertiary tabular-nums">90%+</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CV &amp; ML Accuracy</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 — CONTACT -->
+      <section id="contact" class="pt-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">08 — CONTACT</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Let&#39;s Connect</h2>
+          <div class="w-12 h-0.5 bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+        <form class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md flex flex-col gap-sm">
+          <input type="text" placeholder="Your Name" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-md py-sm">
+          <input type="email" placeholder="Email Address" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-md py-sm">
+          <textarea rows="3" placeholder="Message..." class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-md py-sm"></textarea>
+          <button type="button" class="w-full py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg">Send Message</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-theme-toggle');
+      var icon = document.getElementById('mobile-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      var menu = document.getElementById('mobile-menu');
+      if (openBtn && closeBtn && menu) {
+        openBtn.addEventListener('click', function () { menu.removeAttribute('hidden'); });
+        closeBtn.addEventListener('click', function () { menu.setAttribute('hidden', ''); });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () { menu.setAttribute('hidden', ''); });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
