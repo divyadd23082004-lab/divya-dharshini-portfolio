@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import type { ThemeMode } from '../../hooks/useTheme';
 
@@ -78,6 +79,12 @@ export function Navbar({
                 </a>
               );
             })}
+            <Link
+              to="/admin"
+              className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface pb-xs transition-colors duration-state-change"
+            >
+              Admin
+            </Link>
           </nav>
 
           <div className="flex items-center gap-sm md:gap-md shrink-0">
@@ -148,6 +155,13 @@ export function Navbar({
                 {item.mobileLabel}
               </a>
             ))}
+            <Link
+              to="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors"
+            >
+              07 — Admin
+            </Link>
           </nav>
 
           <div className="flex flex-col gap-sm">
