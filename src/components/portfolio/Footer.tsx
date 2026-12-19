@@ -1,6 +1,3 @@
-import { Link } from 'react-router-dom';
-import { Lock } from 'lucide-react';
-
 interface FooterProps {
   fullName: string;
 }
@@ -31,13 +28,6 @@ export function Footer({ fullName }: FooterProps) {
           <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Built with precision &amp; clarity
           </span>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors"
-          >
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Admin</span>
-          </Link>
         </div>
       </div>
     </footer>
