@@ -558,7 +558,13 @@ export async function fetchPortfolioEnquiries(): Promise<PortfolioEnquiry[]> {
 
 export async function updatePortfolioEnquiry(
   id: string,
-  updates: { status?: EnquiryStatus; admin_notes?: string | null }
+  updates: {
+    status?: EnquiryStatus;
+    admin_notes?: string | null;
+    admin_reply?: string | null;
+    reply_subject?: string | null;
+    replied_at?: string | null;
+  }
 ): Promise<PortfolioEnquiry> {
   const client = requireSupabase();
   const { data, error } = await client
@@ -575,37 +581,4 @@ export async function deletePortfolioEnquiry(id: string): Promise<void> {
   const client = requireSupabase();
   const { error } = await client.from('portfolio_enquiries').delete().eq('id', id);
   if (error) throw new Error(error.message);
-}
-
-export async function sendEnquiryReply(payload: {
-  enquiryId: string;
-  subject: string;
-  replyMessage: string;
-}): Promise<PortfolioEnquiry> {
-  const client = requireSupabase();
-  const { data, error } = await client.functions.invoke('reply-enquiry', {
-    body: payload,
-  });
-
-  if (error) {
-    // Extract detailed error message from Edge Function HTTP response when available
-    let detailed = error.message;
-    const maybeContext = (error as { context?: Response }).context;
-    if (maybeContext && typeof maybeContext.json === 'function') {
-      try {
-        const body = (await maybeContext.json()) as { error?: string };
-        if (body?.error) detailed = body.error;
-      } catch {
-        // Keep fallback error.message
-      }
-    }
-    throw new Error(detailed);
-  }
-
-  const res = data as { success?: boolean; error?: string; enquiry?: PortfolioEnquiry } | null;
-  if (!res?.success || !res.enquiry) {
-    throw new Error(res?.error || 'Email service did not confirm reply delivery.');
-  }
-
-  return res.enquiry;
 }

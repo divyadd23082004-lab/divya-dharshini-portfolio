@@ -25,7 +25,7 @@ export function HeroSection({ profile, onResumeMissing }: HeroSectionProps) {
   return (
     <section className="pt-lg pb-xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center animate-surface-enter">
       {/* Mobile-first Portrait Column (appears above copy on mobile, right column on desktop) */}
-      <div className="order-1 lg:order-2 lg:col-span-5 relative flex items-center justify-center lg:py-lg">
+      <div className="order-1 lg:order-2 lg:col-span-5 relative flex flex-col items-center justify-center lg:py-lg xl:pb-12">
         {/* Faint Neural-Network Node Lines SVG (desktop) */}
         <svg
           className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full opacity-20 dark:opacity-25"
@@ -43,19 +43,64 @@ export function HeroSection({ profile, onResumeMissing }: HeroSectionProps) {
           <circle cx="380" cy="390" r="4" fill="#8B5CF6" />
         </svg>
 
-        {/* Teal-Violet Gradient Ring Portrait Frame */}
-        <div className="relative w-48 sm:w-56 lg:w-80 rounded-xl p-1 bg-gradient-to-br from-electric-teal via-soft-violet to-electric-teal/40 shadow-lg shadow-electric-teal/5">
-          <div className="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
-            <img
-              src={portraitSrc}
-              alt={`${profile.full_name} — ${profile.headline}`}
-              className="w-full h-56 sm:h-64 lg:h-96 object-cover object-top"
-            />
+        {/* Portrait & Non-Overlapping Floating Cards Composition */}
+        <div className="relative z-10 flex flex-col items-center">
+          {/* Teal-Violet Gradient Ring Portrait Frame */}
+          <div className="relative w-48 sm:w-56 lg:w-80 rounded-xl p-1 bg-gradient-to-br from-electric-teal via-soft-violet to-electric-teal/40 shadow-lg shadow-electric-teal/5">
+            <div className="rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+              <img
+                src={portraitSrc}
+                alt={`${profile.full_name} — ${profile.headline}`}
+                className="w-full h-56 sm:h-64 lg:h-96 object-cover object-top"
+              />
+            </div>
+
+            {/* Desktop (xl+) Floating Card 1: VIT Chennai — anchored outside left-lower edge, completely clear of face */}
+            <div className="hidden xl:flex absolute right-[calc(100%-0.75rem)] bottom-8 z-20 backdrop-blur-md bg-light-surface-container/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-md flex-col gap-xs shadow-lg shadow-midnight-navy/15 whitespace-nowrap">
+              <div className="flex items-center justify-between gap-md">
+                <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  VIT CHENNAI
+                </span>
+                <span className="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">
+                  2025–2027
+                </span>
+              </div>
+              <svg width="120" height="36" viewBox="0 0 120 36" fill="none" aria-hidden="true">
+                <polyline
+                  points="2,30 24,24 48,26 72,14 96,16 118,4"
+                  stroke="#2DD4BF"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="118" cy="4" r="3" fill="#F5B544" />
+              </svg>
+            </div>
+
+            {/* Desktop (xl+) Floating Card 2: Verified CGPA Pill — anchored outside outer right edge, away from face */}
+            {profile.stat_1_value && (
+              <div className="hidden xl:flex absolute left-[calc(100%-1.25rem)] top-8 z-20 backdrop-blur-md bg-light-surface-container/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-md py-xs items-center gap-xs shadow-lg shadow-midnight-navy/15 whitespace-nowrap">
+                <span className="w-2 h-2 rounded-full bg-warm-amber shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md text-light-tertiary dark:text-dark-tertiary tabular-nums">
+                  {profile.stat_1_value}
+                </span>
+              </div>
+            )}
+
+            {/* Desktop (xl+) Floating Card 3: Verified ML Accuracy — anchored below the portrait frame */}
+            {profile.stat_2_value && (
+              <div className="hidden xl:flex absolute right-4 -bottom-6 z-20 backdrop-blur-md bg-light-surface-container/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-md py-sm items-center gap-sm shadow-lg shadow-midnight-navy/15 whitespace-nowrap">
+                <BadgeCheck className="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                  {profile.stat_2_value} ML Acc
+                </span>
+              </div>
+            )}
           </div>
 
-          {/* Floating Glass Card 1: Mini Trend Chart (desktop) */}
-          <div className="hidden lg:flex absolute -left-10 top-10 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-md flex-col gap-xs">
-            <div className="flex items-center justify-between gap-md">
+          {/* Mobile, Tablet & Compact Desktop (< xl) Non-Overlapping Info Cards Row below portrait */}
+          <div className="xl:hidden mt-md w-full max-w-sm flex flex-wrap items-center justify-center gap-sm">
+            <div className="backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-md py-xs flex items-center gap-sm">
               <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 VIT CHENNAI
               </span>
@@ -63,37 +108,25 @@ export function HeroSection({ profile, onResumeMissing }: HeroSectionProps) {
                 2025–2027
               </span>
             </div>
-            <svg width="120" height="36" viewBox="0 0 120 36" fill="none" aria-hidden="true">
-              <polyline
-                points="2,30 24,24 48,26 72,14 96,16 118,4"
-                stroke="#2DD4BF"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="118" cy="4" r="3" fill="#F5B544" />
-            </svg>
+
+            {profile.stat_1_value && (
+              <div className="backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-md py-xs flex items-center gap-xs">
+                <span className="w-2 h-2 rounded-full bg-warm-amber shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">
+                  {profile.stat_1_value}
+                </span>
+              </div>
+            )}
+
+            {profile.stat_2_value && (
+              <div className="backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-md py-xs flex items-center gap-xs">
+                <BadgeCheck className="w-3.5 h-3.5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                  {profile.stat_2_value} ML Acc
+                </span>
+              </div>
+            )}
           </div>
-
-          {/* Floating Glass Card 2: Verified CGPA Pill */}
-          {profile.stat_1_value && (
-            <div className="absolute -right-4 lg:-right-8 top-4 lg:top-28 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-sm lg:px-md py-xs flex items-center gap-xs">
-              <span className="w-2 h-2 rounded-full bg-warm-amber" aria-hidden="true" />
-              <span className="font-label text-label-sm lg:text-label-md text-light-tertiary dark:text-dark-tertiary tabular-nums">
-                {profile.stat_1_value}
-              </span>
-            </div>
-          )}
-
-          {/* Floating Glass Card 3: Verified ML Accuracy */}
-          {profile.stat_2_value && (
-            <div className="absolute -left-4 lg:left-auto lg:-right-6 bottom-4 lg:bottom-8 backdrop-blur-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant rounded-full lg:rounded-lg px-sm lg:px-md py-xs lg:py-sm flex items-center gap-xs lg:gap-sm">
-              <BadgeCheck className="hidden lg:block w-4 h-4 text-light-primary dark:text-dark-primary" aria-hidden="true" />
-              <span className="font-label text-label-sm lg:text-label-md text-light-primary dark:text-dark-primary lg:text-light-on-surface lg:dark:text-dark-on-surface tabular-nums">
-                {profile.stat_2_value} ML Acc
-              </span>
-            </div>
-          )}
         </div>
       </div>
 

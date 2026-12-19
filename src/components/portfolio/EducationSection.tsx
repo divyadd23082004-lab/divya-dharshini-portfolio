@@ -22,7 +22,7 @@ export function EducationSection({ education }: EducationSectionProps) {
 
       {education.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Verified education records can be managed via the Admin Dashboard.
+          Education details will be listed here soon.
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-md lg:gap-lg items-stretch">

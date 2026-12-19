@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Download, Lock, Menu, Moon, Sun, X } from 'lucide-react';
 import type { ThemeMode } from '../../hooks/useTheme';
 
@@ -171,14 +172,14 @@ export function Navbar({
             >
               Contact Me
             </a>
-            <a
-              href="/admin"
+            <Link
+              to="/admin"
               onClick={() => setMobileMenuOpen(false)}
               className="inline-flex items-center justify-center gap-xs py-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>Admin Dashboard</span>
-            </a>
+            </Link>
           </div>
         </div>
       )}

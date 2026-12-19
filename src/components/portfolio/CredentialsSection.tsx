@@ -31,7 +31,7 @@ export function CredentialsSection({ certifications, achievements }: Credentials
 
           {certifications.length === 0 ? (
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Certifications can be added via the Admin Dashboard.
+              Certifications and workshop credentials will be listed here soon.
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md lg:gap-lg items-stretch">
@@ -87,7 +87,7 @@ export function CredentialsSection({ certifications, achievements }: Credentials
 
           {achievements.length === 0 ? (
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Achievements can be added via the Admin Dashboard.
+              Achievements and recognitions will be listed here soon.
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md lg:gap-lg items-stretch">
@@ -102,9 +102,11 @@ export function CredentialsSection({ certifications, achievements }: Credentials
                   <h4 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
                     {item.title}
                   </h4>
-                  <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    {item.description}
-                  </p>
+                  {item.description && item.description.trim() !== item.title.trim() && (
+                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      {item.description}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>

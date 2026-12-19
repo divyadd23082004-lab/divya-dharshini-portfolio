@@ -202,7 +202,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     {
       id: 'ach-1',
       metric_value: '7th Rank',
-      title: 'Top 1% Assessment Ranking',
+      title: 'Secured 7th Rank out of 1,000+ students.',
       description: 'Secured 7th Rank out of 1,000+ students.',
       display_order: 1,
       is_published: true,

@@ -136,7 +136,7 @@ export function PortfolioPage({ theme, onToggleTheme }: PortfolioPageProps) {
                 id="resume-notice-title"
                 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
               >
-                Resume PDF Not Uploaded Yet
+                Resume Available Upon Request
               </h3>
               <button
                 type="button"
@@ -148,9 +148,7 @@ export function PortfolioPage({ theme, onToggleTheme }: PortfolioPageProps) {
               </button>
             </div>
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              No resume PDF is attached yet. You can upload the latest PDF resume anytime in the{' '}
-              <span className="font-label text-light-primary dark:text-dark-primary">/admin</span>{' '}
-              dashboard, or contact directly via email.
+              The latest resume PDF is currently being updated. Please click below to request a copy directly via email.
             </p>
             <div className="flex justify-end gap-sm">
               <button

@@ -41,29 +41,13 @@ Open **SQL Editor** in your Supabase Dashboard and run these migration files **i
    ON CONFLICT (email) DO UPDATE SET user_id = EXCLUDED.user_id;
    ```
 
-## 5. Configure Secure Email Replies (Supabase Edge Function + Resend)
+## 5. Replying to Enquiries (Manual Email Client Workflow)
 
-The Admin Dashboard's **Reply** button invokes the server-side Supabase Edge Function `supabase/functions/reply-enquiry/index.ts`. The frontend never touches your email API key, and the function verifies your Supabase Auth JWT + `public.admin_users` membership before sending.
+Automatic third-party email sending (such as Resend) is not required. From **Admin Dashboard -> Professional Enquiries**:
 
-1. Create a free account at [resend.com](https://resend.com) and generate an API key.
-2. Install/login to the Supabase CLI and link your project:
-   ```bash
-   npx supabase login
-   npx supabase link --project-ref <your-project-ref>
-   ```
-3. Set the required server-side secrets (never in `.env`):
-   ```bash
-   npx supabase secrets set RESEND_API_KEY=re_xxxxxxxxxxxxx
-   npx supabase secrets set RESEND_FROM_EMAIL="Divya Dharshini V. <onboarding@resend.dev>"
-   npx supabase secrets set ADMIN_REPLY_TO_EMAIL="divyadd23082004@gmail.com"
-   ```
-   *(Replace `onboarding@resend.dev` with your verified domain sender in Resend when sending to external recipients in production.)*
-4. Deploy the Edge Function:
-   ```bash
-   npx supabase functions deploy reply-enquiry
-   ```
-
-If `RESEND_API_KEY` or `RESEND_FROM_EMAIL` is not set yet, the Edge Function returns an honest HTTP `503` error and the Admin Dashboard displays the exact configuration error without pretending an email was sent.
+1. Click **Reply** on any enquiry to draft and preview your response.
+2. Click **Open in Email App** to launch your default email client pre-filled with the recipient, subject, and message body.
+3. Click **Save Reply & Mark Replied** to store `admin_reply`, `reply_subject`, `replied_at`, and update the status to `Replied` in Supabase.
 
 ## 6. Run Locally
 

@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import {
   deletePortfolioEnquiry,
-  sendEnquiryReply,
   updatePortfolioEnquiry,
 } from '../../services/portfolioService';
 import type {
@@ -226,30 +225,37 @@ export function EnquiriesManager({ items, onChange }: EnquiriesManagerProps) {
     setPreviewMode(true);
   };
 
-  const handleConfirmSendReply = async () => {
+  const handleOpenEmailClient = () => {
+    if (!selected) return;
+    const mailtoUrl = `mailto:${encodeURIComponent(selected.email)}?subject=${encodeURIComponent(
+      replySubject.trim()
+    )}&body=${encodeURIComponent(replyBody.trim())}`;
+    window.location.href = mailtoUrl;
+  };
+
+  const handleSaveReplyRecord = async () => {
     if (!selected) return;
     setSendingReply(true);
     setStatusBanner(null);
     try {
-      const updated = await sendEnquiryReply({
-        enquiryId: selected.id,
-        subject: replySubject.trim(),
-        replyMessage: replyBody.trim(),
+      const updated = await updatePortfolioEnquiry(selected.id, {
+        admin_reply: replyBody.trim(),
+        reply_subject: replySubject.trim(),
+        replied_at: new Date().toISOString(),
+        status: 'Replied',
       });
       onChange(items.map((x) => (x.id === updated.id ? updated : x)));
       setReplyOpen(false);
       setPreviewMode(false);
       setStatusBanner({
         type: 'success',
-        message: `Reply email delivered to ${selected.email} and enquiry marked as Replied.`,
+        message: `Reply record saved in Supabase and enquiry marked as Replied.`,
       });
     } catch (err) {
       setStatusBanner({
         type: 'error',
         message:
-          err instanceof Error
-            ? err.message
-            : 'Unable to send reply email. Check Edge Function & email provider configuration.',
+          err instanceof Error ? err.message : 'Unable to save reply record.',
       });
     } finally {
       setSendingReply(false);
@@ -267,7 +273,7 @@ export function EnquiriesManager({ items, onChange }: EnquiriesManagerProps) {
           Professional Enquiries
         </h2>
         <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Review, qualify, track status, record internal notes, and send email replies to incoming career &amp; collaboration enquiries.
+          Review, qualify, track status, record internal notes, and draft manual email replies for incoming career &amp; collaboration enquiries.
         </p>
       </div>
 
@@ -640,7 +646,7 @@ export function EnquiriesManager({ items, onChange }: EnquiriesManagerProps) {
                 <div className="rounded-xl border border-electric-teal/60 bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-md">
                   <div className="flex items-center justify-between gap-sm pb-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
                     <h4 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                      {previewMode ? 'Preview & Confirm Email Reply' : 'Compose Email Reply'}
+                      {previewMode ? 'Preview Manual Email Reply' : 'Draft Manual Email Reply'}
                     </h4>
                     <button
                       type="button"
@@ -741,6 +747,10 @@ export function EnquiriesManager({ items, onChange }: EnquiriesManagerProps) {
                         </div>
                       </div>
 
+                      <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        Automatic email sending is not enabled. Click <strong>Open in Email App</strong> to send via your own email client, then click <strong>Save Reply &amp; Mark Replied</strong> to log it in Supabase.
+                      </p>
+
                       <div className="flex flex-wrap justify-end gap-sm">
                         <button
                           type="button"
@@ -748,16 +758,24 @@ export function EnquiriesManager({ items, onChange }: EnquiriesManagerProps) {
                           onClick={() => setPreviewMode(false)}
                           className="px-md py-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg"
                         >
-                          Edit Reply
+                          Edit Draft
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleOpenEmailClient}
+                          className="inline-flex items-center gap-xs px-md py-xs rounded-md border border-electric-teal text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-electric-teal/10"
+                        >
+                          <Mail className="w-4 h-4" aria-hidden="true" />
+                          <span>Open in Email App</span>
                         </button>
                         <button
                           type="button"
                           disabled={sendingReply}
-                          onClick={handleConfirmSendReply}
+                          onClick={handleSaveReplyRecord}
                           className="inline-flex items-center gap-xs px-lg py-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg disabled:opacity-60"
                         >
                           <Send className="w-4 h-4" aria-hidden="true" />
-                          <span>{sendingReply ? 'Sending Email...' : 'Confirm & Send Email'}</span>
+                          <span>{sendingReply ? 'Saving...' : 'Save Reply & Mark Replied'}</span>
                         </button>
                       </div>
                     </div>

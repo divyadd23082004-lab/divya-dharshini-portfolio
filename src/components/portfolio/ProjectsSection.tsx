@@ -109,7 +109,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   </p>
                 ) : (
                   <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant italic">
-                    Detailed project summary and evaluation metrics can be added via the Admin Dashboard.
+                    Project summary and technical details are available upon request.
                   </p>
                 )}
 
@@ -229,7 +229,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               </p>
             ) : (
               <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant italic">
-                Full project description and metrics have not been entered yet. Update this record in the Admin Dashboard.
+                Detailed project documentation and evaluation metrics are available upon request.
               </p>
             )}
 
