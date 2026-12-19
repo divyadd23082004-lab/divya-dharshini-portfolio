@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
+  BarChart3,
+  Briefcase,
   Code2,
   ExternalLink,
   FileText,
@@ -25,6 +27,8 @@ import {
   ProjectsManager,
   SkillsManager,
 } from '../components/admin/CollectionEditors';
+import { EnquiriesManager } from '../components/admin/EnquiriesManager';
+import { VisitorAnalyticsManager } from '../components/admin/VisitorAnalyticsManager';
 import {
   AboutEditor,
   ContactEditor,
@@ -34,10 +38,17 @@ import {
 import { useAdminAuth } from '../hooks/useAuth';
 import type { ThemeMode } from '../hooks/useTheme';
 import { fetchAdminPortfolio } from '../services/portfolioService';
-import type { ContactMessage, PortfolioData } from '../types/portfolio';
+import type {
+  ContactMessage,
+  PortfolioData,
+  PortfolioEnquiry,
+  PortfolioVisit,
+} from '../types/portfolio';
 
 type AdminTab =
   | 'overview'
+  | 'enquiries'
+  | 'analytics'
   | 'profile'
   | 'about'
   | 'skills'
@@ -50,6 +61,8 @@ type AdminTab =
 
 const TABS: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'enquiries', label: 'Professional Enquiries', icon: Briefcase },
+  { id: 'analytics', label: 'Visitor Analytics', icon: BarChart3 },
   { id: 'profile', label: 'Home & Profile', icon: UserCircle2 },
   { id: 'about', label: 'About Me', icon: User },
   { id: 'skills', label: 'Technical Skills', icon: Code2 },
@@ -72,6 +85,8 @@ export function AdminPage({
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [portfolio, setPortfolio] = useState<PortfolioData | null>(null);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
+  const [enquiries, setEnquiries] = useState<PortfolioEnquiry[]>([]);
+  const [visits, setVisits] = useState<PortfolioVisit[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
 
@@ -82,6 +97,8 @@ export function AdminPage({
       const res = await fetchAdminPortfolio();
       setPortfolio(res.portfolio);
       setMessages(res.messages);
+      setEnquiries(res.enquiries);
+      setVisits(res.visits);
     } catch (err) {
       setDataError(err instanceof Error ? err.message : 'Unable to load portfolio data.');
     } finally {
@@ -110,6 +127,7 @@ export function AdminPage({
   }
 
   const unreadCount = messages.filter((m) => !m.is_read).length;
+  const newEnquiriesCount = enquiries.filter((e) => e.status === 'New').length;
 
   return (
     <div className="min-h-screen bg-dot-grid flex flex-col">
@@ -195,6 +213,11 @@ export function AdminPage({
                     <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{tab.label}</span>
                   </span>
+                  {tab.id === 'enquiries' && newEnquiriesCount > 0 && (
+                    <span className="px-xs rounded-full bg-warm-amber text-midnight-navy font-label text-xs font-bold">
+                      {newEnquiriesCount}
+                    </span>
+                  )}
                   {tab.id === 'contact' && unreadCount > 0 && (
                     <span className="px-xs rounded-full bg-warm-amber text-midnight-navy font-label text-xs font-bold">
                       {unreadCount}
@@ -237,6 +260,21 @@ export function AdminPage({
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-md">
                       {[
+                        {
+                          label: 'New Enquiries',
+                          value: newEnquiriesCount,
+                          tab: 'enquiries' as AdminTab,
+                        },
+                        {
+                          label: 'Total Enquiries',
+                          value: enquiries.length,
+                          tab: 'enquiries' as AdminTab,
+                        },
+                        {
+                          label: 'Portfolio Visits',
+                          value: visits.length,
+                          tab: 'analytics' as AdminTab,
+                        },
                         { label: 'Skills', value: portfolio.skills.length, tab: 'skills' as AdminTab },
                         { label: 'Projects', value: portfolio.projects.length, tab: 'projects' as AdminTab },
                         { label: 'Education', value: portfolio.education.length, tab: 'education' as AdminTab },
@@ -268,6 +306,14 @@ export function AdminPage({
                       ))}
                     </div>
                   </div>
+                )}
+
+                {activeTab === 'enquiries' && (
+                  <EnquiriesManager items={enquiries} onChange={setEnquiries} />
+                )}
+
+                {activeTab === 'analytics' && (
+                  <VisitorAnalyticsManager visits={visits} onChange={setVisits} />
                 )}
 
                 {activeTab === 'profile' && (

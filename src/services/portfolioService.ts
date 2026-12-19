@@ -7,7 +7,11 @@ import type {
   ContactMessage,
   ContactSettings,
   EducationItem,
+  EnquiryStatus,
+  NewEnquiryInput,
   PortfolioData,
+  PortfolioEnquiry,
+  PortfolioVisit,
   ProfileData,
   ProjectItem,
   SkillItem,
@@ -113,6 +117,8 @@ export async function fetchPublicPortfolio(): Promise<PortfolioFetchResult> {
 export async function fetchAdminPortfolio(): Promise<{
   portfolio: PortfolioData;
   messages: ContactMessage[];
+  enquiries: PortfolioEnquiry[];
+  visits: PortfolioVisit[];
 }> {
   const client = requireSupabase();
 
@@ -126,6 +132,8 @@ export async function fetchAdminPortfolio(): Promise<{
     achievementsRes,
     contactRes,
     messagesRes,
+    enquiriesRes,
+    visitsRes,
   ] = await Promise.all([
     client.from('profiles').select('*').limit(1).maybeSingle(),
     client.from('about').select('*').limit(1).maybeSingle(),
@@ -136,6 +144,12 @@ export async function fetchAdminPortfolio(): Promise<{
     client.from('achievements').select('*').order('display_order', { ascending: true }),
     client.from('contact_settings').select('*').limit(1).maybeSingle(),
     client.from('contact_messages').select('*').order('created_at', { ascending: false }),
+    client.from('portfolio_enquiries').select('*').order('created_at', { ascending: false }),
+    client
+      .from('portfolio_visits')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(500),
   ]);
 
   const errors = [
@@ -166,6 +180,8 @@ export async function fetchAdminPortfolio(): Promise<{
       contact: (contactRes.data as ContactSettings | null) ?? { ...DEFAULT_PORTFOLIO_DATA.contact, id: '' },
     },
     messages: (messagesRes.data as ContactMessage[] | null) ?? [],
+    enquiries: enquiriesRes.error ? [] : ((enquiriesRes.data as PortfolioEnquiry[] | null) ?? []),
+    visits: visitsRes.error ? [] : ((visitsRes.data as PortfolioVisit[] | null) ?? []),
   };
 }
 
@@ -510,4 +526,86 @@ export async function deleteContactMessage(id: string): Promise<void> {
   const client = requireSupabase();
   const { error } = await client.from('contact_messages').delete().eq('id', id);
   if (error) throw new Error(error.message);
+}
+
+/**
+ * Professional Opportunity Enquiries (Public submit + Admin management & Edge Function reply)
+ */
+export async function submitPortfolioEnquiry(input: NewEnquiryInput): Promise<void> {
+  const client = requireSupabase();
+  const { error } = await client.from('portfolio_enquiries').insert({
+    full_name: input.full_name.trim(),
+    email: input.email.trim(),
+    company_name: input.company_name?.trim() || null,
+    opportunity_title: input.opportunity_title.trim(),
+    opportunity_type: input.opportunity_type,
+    message: input.message.trim(),
+    website_url: input.website_url?.trim() || null,
+    status: 'New',
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function fetchPortfolioEnquiries(): Promise<PortfolioEnquiry[]> {
+  const client = requireSupabase();
+  const { data, error } = await client
+    .from('portfolio_enquiries')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data as PortfolioEnquiry[] | null) ?? [];
+}
+
+export async function updatePortfolioEnquiry(
+  id: string,
+  updates: { status?: EnquiryStatus; admin_notes?: string | null }
+): Promise<PortfolioEnquiry> {
+  const client = requireSupabase();
+  const { data, error } = await client
+    .from('portfolio_enquiries')
+    .update(updates)
+    .eq('id', id)
+    .select('*')
+    .single();
+  if (error) throw new Error(error.message);
+  return data as PortfolioEnquiry;
+}
+
+export async function deletePortfolioEnquiry(id: string): Promise<void> {
+  const client = requireSupabase();
+  const { error } = await client.from('portfolio_enquiries').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+}
+
+export async function sendEnquiryReply(payload: {
+  enquiryId: string;
+  subject: string;
+  replyMessage: string;
+}): Promise<PortfolioEnquiry> {
+  const client = requireSupabase();
+  const { data, error } = await client.functions.invoke('reply-enquiry', {
+    body: payload,
+  });
+
+  if (error) {
+    // Extract detailed error message from Edge Function HTTP response when available
+    let detailed = error.message;
+    const maybeContext = (error as { context?: Response }).context;
+    if (maybeContext && typeof maybeContext.json === 'function') {
+      try {
+        const body = (await maybeContext.json()) as { error?: string };
+        if (body?.error) detailed = body.error;
+      } catch {
+        // Keep fallback error.message
+      }
+    }
+    throw new Error(detailed);
+  }
+
+  const res = data as { success?: boolean; error?: string; enquiry?: PortfolioEnquiry } | null;
+  if (!res?.success || !res.enquiry) {
+    throw new Error(res?.error || 'Email service did not confirm reply delivery.');
+  }
+
+  return res.enquiry;
 }

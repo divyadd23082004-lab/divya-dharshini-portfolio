@@ -11,6 +11,7 @@ import { ProjectsSection } from '../components/portfolio/ProjectsSection';
 import { SkillsSection } from '../components/portfolio/SkillsSection';
 import { DEFAULT_PORTFOLIO_DATA } from '../data/defaultPortfolio';
 import type { ThemeMode } from '../hooks/useTheme';
+import { trackPortfolioVisit } from '../services/analyticsService';
 import { fetchPublicPortfolio } from '../services/portfolioService';
 import type { PortfolioData } from '../types/portfolio';
 
@@ -26,6 +27,10 @@ export function PortfolioPage({ theme, onToggleTheme }: PortfolioPageProps) {
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('about');
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
+
+  useEffect(() => {
+    void trackPortfolioVisit(window.location.pathname || '/');
+  }, []);
 
   useEffect(() => {
     let active = true;

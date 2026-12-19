@@ -134,6 +134,63 @@ export interface ContactMessage {
   created_at: string;
 }
 
+export type OpportunityType =
+  | 'Full-time Job'
+  | 'Job'
+  | 'Internship'
+  | 'Freelance'
+  | 'Collaboration'
+  | 'Other';
+
+export type EnquiryStatus =
+  | 'New'
+  | 'Reviewed'
+  | 'Interested'
+  | 'Replied'
+  | 'Closed';
+
+export interface PortfolioEnquiry {
+  id: string;
+  full_name: string;
+  email: string;
+  company_name: string | null;
+  opportunity_title: string;
+  opportunity_type: OpportunityType;
+  message: string;
+  website_url: string | null;
+  status: EnquiryStatus;
+  admin_notes: string | null;
+  admin_reply: string | null;
+  reply_subject: string | null;
+  replied_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface NewEnquiryInput {
+  full_name: string;
+  email: string;
+  company_name?: string;
+  opportunity_title: string;
+  opportunity_type: OpportunityType;
+  message: string;
+  website_url?: string;
+}
+
+export type DeviceType = 'Desktop' | 'Tablet' | 'Mobile';
+
+export interface PortfolioVisit {
+  id: string;
+  visitor_id: string;
+  session_id: string;
+  page_path: string;
+  referrer: string | null;
+  device_type: DeviceType;
+  browser: string | null;
+  screen_width: number | null;
+  created_at: string;
+}
+
 export interface PortfolioData {
   profile: ProfileData;
   about: AboutData;

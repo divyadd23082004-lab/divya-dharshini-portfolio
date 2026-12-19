@@ -9,6 +9,9 @@ dist/
 .env.local
 .env.*.local
 
+# Archives & local design reference bundles
+*.zip
+
 # Editor & OS files
 .DS_Store
 Thumbs.db
